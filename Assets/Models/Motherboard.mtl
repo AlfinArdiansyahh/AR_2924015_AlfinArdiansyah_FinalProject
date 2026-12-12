@@ -1,0 +1,49 @@
+# Materials for 3D Motherboard Model
+newmtl PCB_Mat
+Ka 0.05 0.15 0.08
+Kd 0.90 0.95 0.90
+Ks 0.15 0.15 0.15
+Ns 32.0
+map_Kd Textures/Motherboard_PCB.png
+
+newmtl Metal_Silver
+Ka 0.25 0.25 0.27
+Kd 0.78 0.80 0.84
+Ks 0.85 0.85 0.85
+Ns 96.0
+
+newmtl Heatsink_Dark
+Ka 0.08 0.09 0.11
+Kd 0.22 0.24 0.28
+Ks 0.60 0.62 0.65
+Ns 64.0
+
+newmtl Plastic_Black
+Ka 0.03 0.03 0.03
+Kd 0.11 0.12 0.13
+Ks 0.25 0.25 0.25
+Ns 24.0
+
+newmtl Plastic_White
+Ka 0.20 0.20 0.20
+Kd 0.85 0.86 0.88
+Ks 0.20 0.20 0.20
+Ns 20.0
+
+newmtl Accent_Cyan
+Ka 0.02 0.18 0.24
+Kd 0.08 0.68 0.90
+Ks 0.50 0.75 0.85
+Ns 64.0
+
+newmtl Copper_Gold
+Ka 0.22 0.14 0.04
+Kd 0.82 0.56 0.18
+Ks 0.80 0.65 0.35
+Ns 88.0
+
+newmtl Blue_USB
+Ka 0.02 0.08 0.22
+Kd 0.10 0.36 0.85
+Ks 0.30 0.40 0.60
+Ns 32.0

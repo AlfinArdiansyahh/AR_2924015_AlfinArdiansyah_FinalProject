@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>UAS_AR_2924015_AlfinArdiansyah_Bukti</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b2430; line-height: 1.48; font-size: 11pt; margin: 0; }
+  .header { border-bottom: 3px solid #0d5c3e; padding-bottom: 10px; margin-bottom: 16px; }
+  .header h1 { font-size: 15pt; margin: 0 0 4px 0; color: #0d5c3e; text-transform: uppercase; }
+  .header p { margin: 2px 0; font-size: 10pt; color: #445060; }
+  .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 10pt; }
+  .meta-table td { border: 1px solid #cbd5e1; padding: 6px 10px; }
+  .meta-table td.label { background: #f1f5f9; font-weight: 600; width: 22%; }
+  .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; page-break-inside: avoid; }
+  .card h2 { font-size: 11.5pt; margin: 0 0 6px 0; color: #0f3d5e; border-left: 4px solid #0d5c3e; padding-left: 8px; }
+  .card p { margin: 4px 0 8px 0; }
+  .code { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px 10px; font-family: Consolas, monospace; font-size: 9pt; white-space: pre-wrap; color: #0f172a; }
+  .img-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .img-box { text-align: center; }
+  .img-box img { max-height: 360px; max-width: 100%; border: 1px solid #94a3b8; border-radius: 4px; }
+  .img-box .cap { font-size: 9pt; color: #475569; margin-top: 4px; }
+  .placeholder { border: 2px dashed #94a3b8; background: #f8fafc; border-radius: 6px; padding: 18px 12px; text-align: center; color: #475569; font-size: 9.5pt; margin-top: 8px; }
+  .badge-pass { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Laporan Bukti UAS Praktikum Augmented Reality</h1>
+  <p>Program Studi Informatika — Fakultas Sains dan Teknologi — UIN Sjech M. Djamil Djambek Bukittinggi</p>
+</div>
+
+<table class="meta-table">
+  <tr>
+    <td class="label">Nama Mahasiswa</td><td>Alfin Ardiansyah</td>
+    <td class="label">NIM</td><td>2924015</td>
+  </tr>
+  <tr>
+    <td class="label">Mata Kuliah</td><td>Augmented Reality (29.05.05.CP4.2)</td>
+    <td class="label">Semester</td><td>5 (Ganjil 2026/2027)</td>
+  </tr>
+  <tr>
+    <td class="label">Dosen Pengampu</td><td>Ihdi Syahputra Ritonga, M.Kom</td>
+    <td class="label">Scene UAS</td><td><code>Assets/Scenes/UAS_Motherboard.unity</code></td>
+  </tr>
+</table>
+
+<div class="card">
+  <h2>1. Hierarchy Scene (UAS_Motherboard)</h2>
+  <p>Scene <code>UAS_Motherboard.unity</code> dibangun di atas fondasi praktikum P09–P13 (Unity 6000.0.82f1, AR Foundation 6.5.0, URP) dan ditempatkan sebagai scene utama pada Build Settings (index 0). Seluruh komponen UI lama dibersihkan agar fokus pada AR tracking dan interaksi Motherboard.</p>
+  <div class="code">UAS_Motherboard
+├── AR Session
+├── XR Origin (AR Rig)  [ARTrackedImageManager, MotherboardTrackingManager]
+│   └── Camera Offset → Main Camera (AR Camera)
+├── Directional Light
+├── EventSystem
+├── ARUIController      [ARObjectController, AudioSource (sfx_lonceng.wav)]
+└── Canvas (Scale With Screen Size 1080×1920)
+    ├── InfoPanel       [TxtTitle: "Nama: Motherboard", TxtDescription, TrackingStatusBar]
+    └── ControlPanel    [FeedbackBanner + BtnRotateLeft, BtnRotateRight, BtnScaleUp, BtnScaleDown]</div>
+  <div class="placeholder">[Lampirkan Screenshot Hierarchy Unity Editor dari scene <strong>UAS_Motherboard</strong> di sini sebelum pengumpulan final]</div>
+</div>
+
+<div class="card">
+  <h2>2. XR Reference Image Library</h2>
+  <p>Marker baru <code>Marker_Motherboard.png</code> (1024×1024 px, skor kualitas <code>arcoreimg.exe = 80/100</code>, di atas ambang batas 75) ditambahkan ke <code>Assets/Markers/ARMarkerLibrary.asset</code> dengan <em>Specify Size</em> aktif dan ukuran fisik <code>0.20 × 0.20</code> meter.</p>
+  <div class="img-row">
+    <div class="img-box">
+      <img src="../Assets/Markers/Marker_Motherboard.png" style="max-height:220px;" alt="Marker Motherboard">
+      <div class="cap">Marker_Motherboard.png (Skor arcoreimg: 80/100)</div>
+    </div>
+  </div>
+  <div class="placeholder">[Lampirkan Screenshot Inspector <strong>ARMarkerLibrary.asset</strong> di Unity Editor di sini]</div>
+</div>
+
+<div class="card">
+  <h2>3. Tracked Image Manager / Tracking Workflow</h2>
+  <p><code>ARTrackedImageManager</code> pada <code>XR Origin (AR Rig)</code> terhubung ke <code>ARMarkerLibrary.asset</code> dengan <code>Tracked Image Prefab = None</code>. Pengelolaan spawn dilakukan oleh <code>MotherboardTrackingManager.cs</code> melalui event <code>trackablesChanged</code> agar hanya ada 1 instance prefab: muncul saat <em>Found/Tracked</em>, nonaktif (<code>SetActive(false)</code>) saat <em>Lost</em>, dan aktif kembali tanpa duplikasi (<code>SpawnCount == 1</code>) saat <em>Recover</em>.</p>
+  <div class="placeholder">[Lampirkan Screenshot Inspector <strong>ARTrackedImageManager</strong> &amp; <strong>MotherboardTrackingManager</strong> di sini]</div>
+</div>
+
+<div class="card">
+  <h2>4. Prefab Motherboard</h2>
+  <p>Model 3D Motherboard (<code>Assets/Models/Motherboard.obj</code> beserta tekstur <code>Motherboard_PCB.png</code>) dikonversi ke material <em>Universal Render Pipeline/Lit</em> dan disusun menjadi <code>Assets/Prefabs/Motherboard.prefab</code> dengan pivot alas di <code>Y = 0</code>, skala model <code>0.18</code> agar proporsional di atas marker <code>0.20 m</code>, serta dilengkapi <code>BoxCollider</code>.</p>
+  <div class="placeholder">[Lampirkan Screenshot Prefab Mode / Inspector <strong>Assets/Prefabs/Motherboard.prefab</strong> di sini]</div>
+</div>
+
+<div class="card">
+  <h2>5. Game View Saat Marker Terdeteksi</h2>
+  <p>Saat marker <code>Marker_Motherboard</code> terdeteksi oleh kamera / XR Simulation (<code>MotherboardSimulationEnvironment.prefab</code>), objek 3D Motherboard langsung muncul di atas marker dan status berubah menjadi <code>FOUND / TRACKED</code>.</p>
+  <div class="img-row">
+    <div class="img-box">
+      <img src="Screenshots/05_GameView_MarkerDetected.png" alt="Game View Marker Detected">
+      <div class="cap">Hasil render Unity saat Marker_Motherboard terdeteksi (FOUND / TRACKED)</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>6. UI Informasi Motherboard &amp; Interaksi Visual</h2>
+  <p><code>InfoPanel</code> menampilkan nama objek (<strong>Nama: Motherboard</strong>) beserta deskripsi singkat fungsinya sebagai papan sirkuit utama komputer, sementara <code>ControlPanel</code> menyediakan 4 tombol interaksi serta banner feedback visual &amp; audio (<code>sfx_lonceng.wav</code>).</p>
+  <div class="img-row">
+    <div class="img-box">
+      <img src="Screenshots/06_UI_Informasi_dan_Interaksi.png" alt="UI Informasi dan Interaksi">
+      <div class="cap">Tampilan InfoPanel, ControlPanel, rotasi + skala (1.15x), dan visual feedback aktif</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>7. ARObjectController</h2>
+  <p>Script <code>Assets/script/ARObjectController.cs</code> dipasang pada GameObject <code>ARUIController</code> dan terhubung ke <code>MotherboardTrackingManager</code>, <code>AudioSource</code>, <code>TxtFeedback</code>, serta <code>FeedbackBanner</code>. Method publik <code>RotateLeft()</code>, <code>RotateRight()</code>, <code>ScaleUp()</code>, dan <code>ScaleDown()</code> memutar objek ±15° pada sumbu Y lokal serta membatasi skala dengan <code>Mathf.Clamp(0.40f, 2.50f)</code> dan memanggil <code>audioSource.Stop()</code> sebelum <code>Play()</code> agar suara tidak bertumpuk.</p>
+  <div class="placeholder">[Lampirkan Screenshot Inspector komponen <strong>ARObjectController</strong> pada GameObject <strong>ARUIController</strong> di sini]</div>
+</div>
+
+<div class="card">
+  <h2>8. Event OnClick Button</h2>
+  <p>Keempat tombol pada <code>ControlPanel</code> (<code>BtnRotateLeft</code>, <code>BtnRotateRight</code>, <code>BtnScaleUp</code>, <code>BtnScaleDown</code>) masing-masing memiliki persistent listener <code>OnClick()</code> yang menunjuk ke method publik pada <code>ARObjectController</code>.</p>
+  <div class="placeholder">[Lampirkan Screenshot Inspector <strong>Button → OnClick()</strong> untuk tombol interaksi di sini]</div>
+</div>
+
+<div class="card">
+  <h2>9. Hasil Tracking Test (Lost → Recover)</h2>
+  <p>Pengujian siklus tracking menunjukkan saat marker hilang (<code>TrackingState.Limited</code>) prefab langsung dinonaktifkan dan status menampilkan <code>LOST (Objek Nonaktif)</code>. Ketika marker terdeteksi kembali, instance yang sama diaktifkan ulang (<code>RECOVER (Tracked - 1 Objek)</code>) tanpa membuat objek duplikat (<code>SpawnCount = 1</code>).</p>
+  <div class="img-row">
+    <div class="img-box">
+      <img src="Screenshots/09a_Tracking_Lost.png" alt="Tracking Lost">
+      <div class="cap">(a) Tracking Lost — Objek Nonaktif</div>
+    </div>
+    <div class="img-box">
+      <img src="Screenshots/09b_Tracking_Recover.png" alt="Tracking Recover">
+      <div class="cap">(b) Tracking Recover — Aktif Kembali Tanpa Duplikasi</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>10. Console Final Tanpa Error Merah</h2>
+  <p><span class="badge-pass">VERIFIED PASS</span> Pengujian otomatis EditMode (<code>UasMotherboardVerifier.VerifyAll</code>: 40/40 assertion lulus) dan Unity PlayMode Test (<code>UasMotherboardPlayModeTests</code>: 1/1 Passed, 0 Failed) berjalan bersih tanpa error kompilasi maupun NullReferenceException.</p>
+  <div class="placeholder">[Lampirkan Screenshot Console Unity Editor setelah menjalankan demo tanpa error merah di sini]</div>
+</div>
+
+</body>
+</html>
